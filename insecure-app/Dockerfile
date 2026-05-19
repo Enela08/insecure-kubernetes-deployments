@@ -25,4 +25,7 @@ RUN mkdir /uploads
 # Install Flask
 RUN pip3 install Flask
 
+RUN useradd -U -u 1000 appuser && chown -R 1000:1000 /app && chown -R 1000:1000 /uploads
+USER 1000
+
 CMD ["python3", "/app/app.py"]
